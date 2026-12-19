@@ -1,0 +1,17 @@
+from pydantic_settings import BaseSettings,SettingsConfigDict
+from functools import lru_cache
+
+class Settings(BaseSettings):
+    APP_NAME: str = "AI Study Assistant"
+    APP_ENV: str = "development"
+    GROQ_API_KEY: str
+    MODEL_NAME: str = "openai/gpt-oss-120b"
+
+    model_config = SettingsConfigDict(
+        env_file = ".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
+@lru_cache
+def get_settings() ->Settings:
+ return Settings()

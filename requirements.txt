@@ -1,0 +1,7 @@
+langchain
+langchain-groq
+langchain-community
+pydantic
+pydantic-settings
+python-dotenv
+pypdf
