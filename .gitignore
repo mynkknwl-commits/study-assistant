@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+/python_notes-1.pdf
