@@ -1,6 +1,8 @@
+
 from pydantic import BaseModel,Field,model_validator
 
 class QuizQuestion(BaseModel):
+
     question:str=Field(
         description="Question based on notes")
     options:list[str]=Field(

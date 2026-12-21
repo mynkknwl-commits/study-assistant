@@ -1,9 +1,12 @@
 from app.schemas.quiz import QuizResponse
 from app.core.llm import get_model
+from langchain.tools import tool
 
+@tool
 def generate_quiz(
     notes: str, count: int = 5
 ) -> QuizResponse:
+   """Generate multiple-choice questions from the provided study notes."""
 
    model = get_model()
    structured_model = model.with_structured_output(QuizResponse)

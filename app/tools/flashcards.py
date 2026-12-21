@@ -1,11 +1,13 @@
+from langchain.tools import tool
 from app.core.llm import get_model
 from app.schemas.flashcard import FlashcardResponse
 
 
+@tool
 def generate_flashcards(
     notes: str, count: int = 5
 ) -> FlashcardResponse:
-
+    """Generate study flashcards from the provided notes."""
     model = get_model()
 
     structured_model = model.with_structured_output(

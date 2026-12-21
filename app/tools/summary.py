@@ -1,9 +1,11 @@
 from app.core.llm import get_model
 from app.schemas.summary import SummaryResponse
-
+from langchain.tools import tool
+@tool
 def generate_summary(
     notes:str
 ) -> SummaryResponse:
+  """Generate a concise summary and key points from study notes."""
   model = get_model()
   structured_model = model.with_structured_output(SummaryResponse)
   prompt = f"""

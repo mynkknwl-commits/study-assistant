@@ -1,46 +1,31 @@
-from app.tools.quiz import generate_quiz
-from app.tools.evaluate import evaluate_quiz
+from app.services.pdf_service import extract_pdf_text
+from app.agents.study_agent import get_study_agent
 
+while True:
+    file = input("Enter the PDF  file path").strip()
+    try:
+        notes = extract_pdf_text(file)
+        print("PDF loaded successfully.")
+        break
 
-def main():
+    except ValueError as e:
+        print(f"Error: {e}")
 
-    notes = """
-    Python is a high-level programming language.
-    It was created by Guido van Rossum in 1991.
-    Python supports object-oriented programming.
-    Python uses dynamic typing.
-    """
+user_request = input("What would you like to generate? ")
 
-    quiz = generate_quiz(notes, count=3)
+config = {
+    "configurable":{
+        "thread_id":"1"
+    }
+}
+agent = get_study_agent()
+response =agent.invoke(
+    {"messages":[
+        {"role":"user",
+        "content":f"Study notes:\n{notes}\n\nRequest: {user_request}"}
+    ]
+    },
+    config=config
+)
 
-    print(f"\nTopic: {quiz.topic}")
-
-    student_answers = []
-
-    for i, question in enumerate(quiz.questions, start=1):
-
-        print(f"\nQuestion {i}: {question.question}")
-
-        for j, option in enumerate(question.options, start=1):
-            print(f"{j}. {option}")
-
-        while True:
-            choice = input("Enter your answer (1-4): ")
-
-            if choice in ["1", "2", "3", "4"]:
-                break
-
-            print("Invalid choice. Try again.")
-
-        student_answers.append(
-            question.options[int(choice) - 1]
-        )
-
-    result = evaluate_quiz(quiz, student_answers)
-
-    print("\n--- Quiz Result ---")
-    print(result.model_dump_json(indent=2))
-
-
-if __name__ == "__main__":
-    main()
+print(response["messages"][-1].content)
