@@ -1,5 +1,6 @@
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
+from io import BytesIO
 
 def extract_pdf_text(file_path: str) -> str:
     text=""
@@ -9,6 +10,8 @@ def extract_pdf_text(file_path: str) -> str:
      for page in reader.pages:
         text+=(page.extract_text() or "") + "\n"
 
+
+     
 
     except FileNotFoundError:
         raise ValueError(f"{file_path} not found")
@@ -28,4 +31,20 @@ def extract_pdf_text(file_path: str) -> str:
   
    
       
+    return text
+
+
+def extract_pdf_bytes(contents:bytes)->str:
+    text = ""
+    try:
+        reader = PdfReader(BytesIO(contents))
+         
+        for page in reader.pages:
+            text += (page.extract_text() or "") + "\n"
+    except PdfReadError:
+        raise ValueError("Invalid or corrupted pdf file")
+
+    if not text.strip():
+        raise ValueError("PDF contains no extractable text.")
+
     return text

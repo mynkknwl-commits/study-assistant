@@ -1,0 +1,20 @@
+from fastapi import FastAPI
+from app.api.routers.pdf import router as pdf_router
+from app.api.routers.flashcard import router as flash_router
+from app.api.routers.quiz import router as quiz_router
+
+
+
+app = FastAPI(title="AI Study Assistant")
+
+
+app.include_router(pdf_router)
+
+app.include_router(flash_router)
+
+app.include_router(quiz_router)
+
+@app.get("/health")
+def health():
+ return{"status":"healthy"}
+ 
