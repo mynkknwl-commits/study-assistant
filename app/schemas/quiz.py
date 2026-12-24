@@ -23,3 +23,13 @@ class QuizResponse(BaseModel):
         description="Topics of these notes")
     questions:list[QuizQuestion]=Field(
         min_length=1,description="At least one question")
+
+
+class PublicQuizQuestion(BaseModel):
+    question:str= Field(min_length=1)
+    options:list[str] =Field(min_length=4,max_length=4)
+
+class PublicQuizResponse(BaseModel):
+    quiz_id:str=Field(min_length=1)
+    topic:str=Field(min_length=1)
+    questions:list[PublicQuizQuestion]=Field(min_length=1)

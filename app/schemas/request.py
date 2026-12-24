@@ -7,4 +7,7 @@ class FlashcardRequest(BaseModel):
 class QuizRequest(BaseModel):
     notes:str=Field(min_length=1)
     count:int=Field(default=5,ge=1,le=20)
-    
+
+class QuizSubmissionRequest(BaseModel):
+    quiz_id :str = Field(min_length=1)
+    student_answer:list[str]=Field(min_length=1)
