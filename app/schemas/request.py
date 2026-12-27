@@ -11,3 +11,11 @@ class QuizRequest(BaseModel):
 class QuizSubmissionRequest(BaseModel):
     quiz_id :str = Field(min_length=1)
     student_answer:list[str]=Field(min_length=1)
+
+class SummaryRequest(BaseModel):
+    notes:str=Field(min_length=10)
+
+class AgentRequest(BaseModel):
+    message:str=Field(min_length=1)
+    notes:str=Field(min_length=12)
+    thread_id:str=Field(min_length=1)
