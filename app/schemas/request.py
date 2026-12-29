@@ -10,7 +10,7 @@ class QuizRequest(BaseModel):
 
 class QuizSubmissionRequest(BaseModel):
     quiz_id :str = Field(min_length=1)
-    student_answer:list[str]=Field(min_length=1)
+    student_answers:list[str]=Field(min_length=1)
 
 class SummaryRequest(BaseModel):
     notes:str=Field(min_length=10)

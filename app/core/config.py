@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     GROQ_API_KEY: str
     MODEL_NAME: str = "openai/gpt-oss-120b"
+    DATABASE_URL:str
 
     model_config = SettingsConfigDict(
         env_file = ".env",
